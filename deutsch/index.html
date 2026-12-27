@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Klang — Futuristic, minimal German language lab for A1, A2, B1, and B2 learners powered by spaced repetition, active recall, comprehensible input, dual coding, and shadowing." />
+  <title>Klang — German Lab · A1–B2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+    <div class="ambient-orb orb-c"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Slim Desktop Rail -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-lockup" data-nav="home" role="button" tabindex="0" aria-label="Klang Home">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-dot dot-der"></span>
+          <span class="brand-dot dot-die"></span>
+          <span class="brand-dot dot-das"></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">klang</span>
+          <span class="brand-sub">DE · A1–B2</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item is-active" data-nav="home" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Today</span>
+          <span class="nav-badge" id="navDueBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-nav="practice">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
+          <span>Practice</span>
+        </button>
+        <button class="nav-item" data-nav="pulse">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4"/></svg>
+          <span>Pulse</span>
+        </button>
+        <button class="nav-item" data-nav="input">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5v-13Z"/></svg>
+          <span>Input Lab</span>
+        </button>
+        <button class="nav-item" data-nav="shadow">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-5 3 10 3-13 3 12 2-4h3"/></svg>
+          <span>Shadow</span>
+        </button>
+        <button class="nav-item" data-nav="patterns">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>
+          <span>Patterns</span>
+        </button>
+        <button class="nav-item" data-nav="deck">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5-8 4.5-8-4.5L12 3Z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/></svg>
+          <span>Deck</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="utility-btn" id="openScienceBtn" title="Learning Science">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.2 18.4A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.6L14 9.5V3"/><path d="M7.5 15h9"/></svg>
+          <span>The Science</span>
+        </button>
+        <button class="utility-btn" id="themeToggleBtn" title="Toggle light or dark theme" aria-label="Toggle theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="themeToggleLabel">Light Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand" data-nav="home" role="button" tabindex="0">
+            <span class="brand-dot dot-der"></span>
+            <span class="brand-dot dot-die"></span>
+            <span class="brand-dot dot-das"></span>
+            <span class="brand-name">klang</span>
+          </div>
+          <div class="level-switcher" role="tablist" aria-label="CEFR Level">
+            <button class="level-pill is-active" data-level="A1" role="tab" aria-selected="true">A1</button>
+            <button class="level-pill" data-level="A2" role="tab" aria-selected="false">A2</button>
+            <button class="level-pill" data-level="B1" role="tab" aria-selected="false">B1</button>
+            <button class="level-pill" data-level="B2" role="tab" aria-selected="false">B2</button>
+          </div>
+          <span class="level-caption" id="levelCaption">Breakthrough</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="stat-pill" title="Current study streak">
+            <span class="stat-dot dot-amber"></span>
+            <span class="mono" id="topStreak">0</span>
+            <span class="stat-label">day</span>
+          </div>
+          <div class="stat-pill" title="Reviews completed today">
+            <span class="stat-dot dot-das"></span>
+            <span class="mono"><span id="topTodayCount">0</span>/<span id="topGoalCount">15</span></span>
+            <span class="stat-label">today</span>
+          </div>
+          <button class="icon-btn" id="openSettingsBtn" title="Audio & settings" aria-label="Settings">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-container" id="viewRoot" tabindex="-1">
+        <!-- Rendered dynamically by js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-item is-active" data-nav="home">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="mobile-nav-item" data-nav="practice">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
+      <span>Drill</span>
+    </button>
+    <button class="mobile-nav-item" data-nav="pulse">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4"/></svg>
+      <span>Pulse</span>
+    </button>
+    <button class="mobile-nav-item" data-nav="input">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5v-13Z"/></svg>
+      <span>Read</span>
+    </button>
+    <button class="mobile-nav-item" data-nav="shadow">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h2l2-5 3 10 3-13 3 12 2-4h3"/></svg>
+      <span>Speak</span>
+    </button>
+    <button class="mobile-nav-item" data-nav="patterns">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>
+      <span>Rules</span>
+    </button>
+    <button class="mobile-nav-item" data-nav="deck">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5-8 4.5-8-4.5L12 3Z"/><path d="M4 12l8 4.5 8-4.5"/></svg>
+      <span>Deck</span>
+    </button>
+  </nav>
+
+  <!-- Modal Portal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="modalEyebrow"></p>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Word Gloss Popover (Input Lab) -->
+  <div class="gloss-popover" id="glossPopover" hidden role="dialog" aria-label="Word definition"></div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Classic deferred scripts so the app also works cleanly via file:// -->
+  <script defer src="js/data-a1.js"></script>
+  <script defer src="js/data-a2.js"></script>
+  <script defer src="js/data-b1.js"></script>
+  <script defer src="js/data-b2.js"></script>
+  <script defer src="js/data-pulse.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
